@@ -1,0 +1,8 @@
+{
+  "name": "f1-2026-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "cd pitlane-f1-2026 && npm run dev",
+    "build": "cd pitlane-f1-2026 && npm run build"
+  }
+}

@@ -1,0 +1,22 @@
+# Pitlane App - PRD Summary
+
+## Project Context
+React multi-page app for F1 2026 season. 
+Brand: Pitlane.
+Visual Identity: Black and Red.
+Core Tech: React Router v7, GSAP animations (ScrollTrigger, Flip, useGSAP).
+
+## Pages to Generate
+1. **Home (Le Paddock)**: Hero with next race countdown, country flag, and "Featured Race" card.
+2. **Calendar (Calendrier)**: Grid of 24 races, filters for continents/sprints.
+3. **Race Detail (Détail d'un Grand Prix)**: Full specs (circuit, laps, length, description).
+4. **My Garage (Mon Garage)**: Favorites collection, chronological grid.
+5. **My Season (Ma Saison)**: Personal log of watched races ("I watched this").
+
+## Key Data
+- Opening: Melbourne, March 6-8, 2026.
+- Closing: Abu Dhabi, Dec 4-6, 2026.
+- 11 Teams (New: Cadillac).
+- 24 Races.
+- New technical regs: 100% sustainable fuels, active aero.
+- Champion: Lando Norris.

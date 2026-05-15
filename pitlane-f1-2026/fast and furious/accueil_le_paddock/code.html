@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@400;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#3a2521",
+                        "on-background": "#ffdad4",
+                        "surface": "#200e0c",
+                        "primary-container": "#e10600",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#002a77",
+                        "on-surface": "#ffdad4",
+                        "on-tertiary-fixed": "#00174a",
+                        "tertiary": "#b4c5ff",
+                        "secondary": "#c8c6c5",
+                        "primary": "#ffb4a8",
+                        "on-secondary-fixed": "#1b1b1c",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#930300",
+                        "surface-variant": "#462f2b",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary-container": "#fff2f0",
+                        "surface-bright": "#4b3330",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-tint": "#ffb4a8",
+                        "on-surface-variant": "#e9bcb5",
+                        "surface-container-highest": "#462f2b",
+                        "secondary-fixed": "#e5e2e1",
+                        "outline-variant": "#5e3f3a",
+                        "surface-container-low": "#2a1713",
+                        "surface-container-lowest": "#1a0907",
+                        "error-container": "#93000a",
+                        "background": "#200e0c",
+                        "on-secondary": "#303030",
+                        "tertiary-container": "#0163ff",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#200e0c",
+                        "inverse-on-surface": "#412b27",
+                        "on-tertiary-fixed-variant": "#003ea7",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-primary-fixed": "#410100",
+                        "primary-fixed": "#ffdad4",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-error": "#690005",
+                        "inverse-primary": "#c00500",
+                        "on-primary": "#680200",
+                        "inverse-surface": "#ffdad4",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-container": "#f4f4ff",
+                        "surface-container": "#2e1a17",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "outline": "#af8781"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "margin-desktop": "48px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "data-lg": ["JetBrains Mono"],
+                        "display-lg": ["Anybody"],
+                        "data-md": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Anybody"],
+                        "headline-lg": ["Anybody"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "data-lg": ["20px", {"lineHeight": "1.0", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "data-md": ["14px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .carbon-mesh {
+            background-image: linear-gradient(45deg, rgba(31, 31, 31, 0.4) 25%, transparent 25%), linear-gradient(-45deg, rgba(31, 31, 31, 0.4) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(31, 31, 31, 0.4) 75%), linear-gradient(-45deg, transparent 75%, rgba(31, 31, 31, 0.4) 75%);
+            background-size: 4px 4px;
+            background-color: transparent;
+        }
+        .racing-glow {
+            box-shadow: 0 0 4px #E10600;
+        }
+        .instant-flash:hover {
+            background-color: white !important;
+            color: black !important;
+        }
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .3; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+<!-- TopAppBar Navigation Shell -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-display-lg font-black italic text-primary tracking-tighter">PITLANE</span>
+<nav class="hidden md:flex items-center gap-6 h-20">
+<a class="text-primary border-b-2 border-primary font-bold h-full flex items-center px-2 transition-all duration-75" href="#">Home</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary-container/10 px-2 h-full flex items-center transition-colors duration-100" href="#">Calendar</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary-container/10 px-2 h-full flex items-center transition-colors duration-100" href="#">My Garage</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary-container/10 px-2 h-full flex items-center transition-colors duration-100" href="#">My Season</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-primary-container/10">settings</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-primary-container/10">account_circle</button>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex flex-col justify-center items-start overflow-hidden bg-surface-container-lowest">
+<!-- Background Image with prompt -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 grayscale-[0.5] contrast-125" data-alt="A cinematic, high-contrast photography of the Albert Park Formula 1 circuit in Melbourne at dusk. The sky is a dramatic deep orange and purple, casting long shadows across the pristine asphalt track. Motion-blurred red and white light trails of a formula car streak past the iconic Australian flag waving proudly in the soft breeze. The overall mood is intense, high-energy, and professional, utilizing a dark-mode aesthetic with vibrant red highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYNfvUMVQLbSNeAldKa881qPIWC5_jvYjtxTdDR3uXLXJUVzUYn8hedMyYJ5Oc01i8-jXxgDRC1UKXOtbHjriQz4rgEBzkMy9Wxnhj2IBK_Jreouj34BNsDcZrfAyk4e3hm3ZE0-g0W6r6qI8jEICCNF_a8GWd3JZbEIbCB0J_dgIlJsl0H41i7HRa7qFpXbXeNdPV4WnFEumMmmUXejBQI_Vpx5Oe3pOp5lpcMJPBKmuU8YOvnHd2nC2R11a1h91dkux4ctpmrgz-"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50"></div>
+</div>
+<!-- Content Container -->
+<div class="relative z-10 w-full max-w-container-max mx-auto px-margin-desktop py-12">
+<div class="flex flex-col gap-2 mb-8">
+<div class="flex items-center gap-3">
+<span class="inline-block w-2 h-2 rounded-full bg-primary-container pulse-dot"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-primary">Next Destination: Round 01</span>
+</div>
+<h1 class="font-display-lg text-[80px] leading-none font-black italic uppercase tracking-tighter max-w-4xl">
+                        Grand Prix d'Australie <br/>
+<span class="text-primary-container">(MELBOURNE)</span>
+</h1>
+<div class="flex items-center gap-4 mt-4">
+<img alt="Australia Flag" class="h-8 border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXlfrWR-Tz3GLgHcko_LqJeuxWKi5W6G3yPtCIPvyvpBh-7aeBK7QtSZSRGQD7toCSUVfghvEi-wI25uB7FqdKAvnvlk6bt2J4UPqg6lAxu9jDt5Pr8bSWjiYadcszWpe_V3OclAl-6XAf5D4dO0OESbHMx6bz2UIfr_3HWqg77_uE24Di2782IYIDjG-RXZRQrjAeekOp3SZY1tdwwwYnkYUiQWc0LU_qljvUHF0f1D6CNJalBrFb_JOsjHvc3wRZjBQPqI0kfOvj"/>
+<span class="font-data-lg text-data-lg text-on-surface-variant uppercase">March 6-8, 2026</span>
+</div>
+</div>
+<!-- Countdown Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter max-w-3xl mb-12">
+<div class="bg-surface-container border border-outline-variant p-6 carbon-mesh">
+<div class="font-display-lg text-headline-lg font-black text-primary tracking-tighter">042</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant opacity-70 uppercase">Days</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-6 carbon-mesh">
+<div class="font-display-lg text-headline-lg font-black text-primary tracking-tighter">14</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant opacity-70 uppercase">Hours</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-6 carbon-mesh">
+<div class="font-display-lg text-headline-lg font-black text-primary tracking-tighter">56</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant opacity-70 uppercase">Mins</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-6 carbon-mesh">
+<div class="font-display-lg text-headline-lg font-black text-primary tracking-tighter">22</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant opacity-70 uppercase">Secs</div>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest instant-flash border-none">
+                        Sync Calendar
+                    </button>
+<button class="border border-white text-white px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-white hover:text-black transition-colors duration-75">
+                        Circuit Specs
+                    </button>
+</div>
+</div>
+<!-- Featured Race Card (Floating) -->
+<div class="absolute bottom-0 right-margin-desktop translate-y-1/2 z-20 hidden xl:block w-96">
+<div class="bg-surface-container-high border border-primary-container/50 racing-glow p-8 carbon-mesh">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-caps text-[10px] text-primary-container uppercase block mb-1">Current Feature</span>
+<h3 class="font-headline-md text-headline-md text-white uppercase italic font-black">Albert Park</h3>
+</div>
+<span class="material-symbols-outlined text-primary-container">speed</span>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between border-b border-outline-variant pb-2">
+<span class="font-data-md text-data-md text-on-surface-variant">Lap Record</span>
+<span class="font-data-md text-data-md text-white">1:20.235</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-2">
+<span class="font-data-md text-data-md text-on-surface-variant">Laps</span>
+<span class="font-data-md text-data-md text-white">58</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-2">
+<span class="font-data-md text-data-md text-on-surface-variant">Distance</span>
+<span class="font-data-md text-data-md text-white">306.124 KM</span>
+</div>
+</div>
+<button class="w-full bg-white text-black py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary-container hover:text-white transition-colors">
+                        View Analytics
+                    </button>
+</div>
+</div>
+</section>
+<!-- Stats Grid Section -->
+<section class="py-32 px-margin-desktop max-w-container-max mx-auto bg-background">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-stretch">
+<!-- Live Telemetry Bento Item -->
+<div class="md:col-span-8 bg-surface-container border border-outline-variant p-8 flex flex-col justify-between min-h-[400px]">
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-headline-lg text-headline-lg uppercase italic font-black">Live Garage Telemetry</h2>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary-container/20 text-primary-container font-label-caps text-[10px] uppercase">Active Session</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px] uppercase">V-26.4</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-gutter h-full">
+<div class="border-l-2 border-primary-container pl-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-60 uppercase">Engine Temp</span>
+<div class="font-data-lg text-display-lg text-white mt-1">104<span class="text-headline-md">°C</span></div>
+<div class="w-full h-1 bg-surface-container-highest mt-2">
+<div class="w-3/4 h-full bg-primary-container"></div>
+</div>
+</div>
+<div class="border-l-2 border-primary-container pl-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-60 uppercase">Tire Wear</span>
+<div class="font-data-lg text-display-lg text-white mt-1">22<span class="text-headline-md">%</span></div>
+<div class="w-full h-1 bg-surface-container-highest mt-2">
+<div class="w-1/4 h-full bg-green-500"></div>
+</div>
+</div>
+<div class="border-l-2 border-primary-container pl-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-60 uppercase">Fuel Delta</span>
+<div class="font-data-lg text-display-lg text-white mt-1">-0.4<span class="text-headline-md">L</span></div>
+<div class="w-full h-1 bg-surface-container-highest mt-2">
+<div class="w-1/2 h-full bg-yellow-500"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Driver Spotlight -->
+<div class="md:col-span-4 relative group overflow-hidden bg-surface-container-highest border border-outline-variant">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60" data-alt="A gritty, cinematic close-up of a professional racing driver wearing a sleek red and black carbon fiber helmet with a dark visor reflecting the stadium lights. The environment is a dimly lit, high-tech garage with glowing LED monitors in the background. The aesthetic is industrial and elite, focusing on the intense focus and technical equipment of Formula 1." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-Md5hcSVDj1ezj7beTHEHwwXgOQZPX5WLlIDjMHtTI7ouMFdXmS8rl8DECgljqOZGnFrkalmnmCxGBQcbFgEt8flH-7gD36iqaRqt1hiaFSF8gBndy2O6qKwv-N2m0n8NO-aG5YB_-0xKlw9AqOBqb3gMMMz8nf3y53Iy3vkiuzkqoukp9zK_0e5oNva7bTZOZlugJQwbL5WX-zSLz1FUilvoz851VdWSW2uxb8FUqlSkxhgQ_i-AhlSp4-mIQLSOSZnB4T3in1hR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<div class="bg-primary-container text-white px-3 py-1 inline-block font-label-caps text-[10px] uppercase mb-2">Driver Focus</div>
+<h4 class="font-headline-md text-headline-md text-white uppercase italic font-black leading-tight">Elite Performance Protocol</h4>
+<p class="font-body-md text-on-surface-variant text-sm mt-2 max-w-xs">Reviewing telemetry from the final simulation stint in Melbourne.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Season Progress -->
+<section class="pb-32 px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-end justify-between mb-12">
+<div>
+<h2 class="font-display-lg text-headline-lg font-black uppercase italic tracking-tighter">Season Velocity</h2>
+<p class="font-data-md text-on-surface-variant">Global standings and constructor performance tracking.</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-3xl">trending_up</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-surface-container border border-outline-variant p-8 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant">Pos 01</span>
+<span class="text-primary-container font-black italic">RED BULL</span>
+</div>
+<div class="font-display-lg text-headline-lg font-bold">445 PTS</div>
+<div class="w-full h-0.5 bg-outline-variant">
+<div class="w-full h-full bg-primary"></div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-8 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant">Pos 02</span>
+<span class="text-on-surface font-black italic uppercase">Ferrari</span>
+</div>
+<div class="font-display-lg text-headline-lg font-bold">412 PTS</div>
+<div class="w-full h-0.5 bg-outline-variant">
+<div class="w-[92%] h-full bg-primary-container"></div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-8 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant">Pos 03</span>
+<span class="text-on-surface font-black italic uppercase">Mercedes</span>
+</div>
+<div class="font-display-lg text-headline-lg font-bold">388 PTS</div>
+<div class="w-full h-0.5 bg-outline-variant">
+<div class="w-[87%] h-full bg-tertiary"></div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-8 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant">Pos 04</span>
+<span class="text-on-surface font-black italic uppercase">McLaren</span>
+</div>
+<div class="font-display-lg text-headline-lg font-bold">365 PTS</div>
+<div class="w-full h-0.5 bg-outline-variant">
+<div class="w-[82%] h-full bg-orange-500"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-8 w-full max-w-container-max mx-auto gap-gutter">
+<div class="font-display-lg text-headline-md font-black text-on-surface italic">PITLANE</div>
+<div class="flex gap-8">
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Sponsors</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Social</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Technical Docs</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+<div class="font-label-caps text-label-caps uppercase text-on-surface-variant">
+                © 2026 PITLANE PERFORMANCE. CARBON NEUTRAL CERTIFIED.
+            </div>
+</div>
+</footer>
+</body></html>
